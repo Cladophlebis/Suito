@@ -1,0 +1,46 @@
+﻿<Window
+        x:Class="Suito.Views.ItemMtnDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:Suito.Views"
+        xmlns:vm="clr-namespace:Suito.ViewModels"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        Title="費目の設定"
+        >
+    <Window.DataContext>
+        <vm:ItemMtnDialogViewModel />
+    </Window.DataContext>
+    <StackPanel LayoutTransform="{DynamicResource DialogScale}">
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <StackPanel Margin="5">
+                <TreeView Width="220" Height="250" ItemsSource="{Binding CategoryItemRootNodesView}" SelectedItemChanged="TreeView_SelectedItemChanged">
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="TreeViewItem">
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded.Value, Mode=TwoWay}"/>
+                            <Setter Property="IsSelected" Value="{Binding IsSelected.Value, Mode=TwoWay}"/>
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                    <TreeView.ItemTemplate>
+                        <HierarchicalDataTemplate DataType="vm:ContentTreeNodeVM" ItemsSource="{Binding ChildrenView}">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
+            </StackPanel>
+            <StackPanel Margin="10,0">
+                <Button Content="分類追加(_A)" Margin="5" Width="75" Command="{Binding Add1Command}" />
+                <Button Content="費目追加(_B)" Margin="5" Width="75" Command="{Binding Add2Command}" />
+                <Button x:Name="EditButton" Content="変更(_E)" Margin="5" Width="75" Command="{Binding EditCommand}" />
+                <Button x:Name="DelButton" Content="削除(_D)" Margin="5" Width="75" Command="{Binding DelCommand}"/>
+                <Button x:Name="UpButton" Content="↑" Margin="5" Width="75" Command="{Binding UpCommand}"/>
+                <Button x:Name="DownButton" Content="↓" Margin="5" Width="75" Command="{Binding DownCommand}"/>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CloseButton" Content="閉じる(_C)" Margin="5" Width="100" IsCancel="True"/>
+            <StackPanel Width="10"/>
+        </StackPanel>
+        <StackPanel Height="10"/>
+    </StackPanel>
+</Window>

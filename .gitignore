@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# ビルド成果物
+[Bb]in/
+[Oo]bj/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# インストーラーの出力
+/Installer/Debug/
+/Installer/Release/
+
+# データのバックアップ(実際の家計データ)。backup.cmdの出力と、手動で名前を変えたもの
+/backup*/
+
+# ローカルのメモ
+/local*/

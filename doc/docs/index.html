@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>index</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="base.css">
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<h1 id="suito---出納帳--"><img src="img/suito_logo.png" />Suito - 出納帳
+-</h1>
+<p>Suito は主に現金出納の管理を目的とした家計簿ソフトです。</p>
+<h2 id="目次">目次</h2>
+<ol type="1">
+<li><a href="#インストール">インストール</a></li>
+<li><a href="#初期設定">初期設定</a></li>
+<li><a href="#使用法">基本的な使用法</a></li>
+<li><a href="#複数の帳簿での管理">複数の帳簿での管理</a></li>
+<li><a href="#使い方の例">使い方の例</a></li>
+<li><a href="#各種の設定">各種の設定</a></li>
+<li><a
+href="#データの保存場所とバックアップ">データの保存場所とバックアップ</a></li>
+<li><a href="#免責事項">免責事項</a></li>
+<li><a href="#履歴">履歴</a></li>
+</ol>
+<h2 id="インストール">インストール</h2>
+<p>動作には Windows 11 と <a
+href="https://dotnet.microsoft.com/ja-jp/download/dotnet/10.0">.NET 10
+のデスクトップランタイム</a>が必要です。</p>
+<p>※ ランタイム未インストールの場合は、上記リンクより「.NET デスクトップ
+ランタイム 10.0」の Windows x64
+インストーラーをダウンロードして導入してください。</p>
+<p><code>Suito-Installer.msi</code>
+を実行し、画面の指示に従ってインストールしてください。インストールするとスタートメニューに「Suito」が追加されます。初回の起動時に、帳簿と費目の初期データが自動的に作成されます。</p>
+<p>起動したときに .NET のインストールを求められた場合は、表示に従って
+.NET 10 のデスクトップランタイムをインストールしてください。</p>
+<p>新しいバージョンにする場合は、そのまま新しいインストーラーを実行してください。登録したデータは引き継がれます。</p>
+<p>アンインストールする場合は、Windows
+の設定の「アプリ」から「Suito」を選択してください。登録したデータは残るので、不要であれば<a
+href="#データの保存場所とバックアップ">データの保存場所</a>のフォルダーも削除します。</p>
+<h2 id="初期設定">初期設定</h2>
+<h3 id="起動時画面">起動時画面</h3>
+<p><img src="img/image01.png" title="起動時画面" /></p>
+<p>起動すると上記のような画面が表示されます（画像は明細をいくつか登録した状態です）。</p>
+<p>左側には選択している帳簿の1か月分の明細が、右側には費目ごとの合計が表示されます。</p>
+<h3 id="初期残高の設定">初期残高の設定</h3>
+<p>最初に初期残高を設定します。といっても普通に明細を登録するだけです。
+「追加」ボタンを押して明細編集画面を表示します。</p>
+<p><img src="img/image02.png" title="明細編集画面" /></p>
+<p>日付は普通に入力しても良いし、カレンダーアイコンをクリックして選択しても構いません。管理を開始するより前の日付であれば特に問題ありませんが、お勧めは2000/01/01です。</p>
+<p>収支は「収入」、分類は「特殊」、費目は「初期残高」を指定し、金額に初期残高を入力します。金額の右側の選択肢は「年次特別」にしておいてください。<a
+href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<p>「登録」ボタンを押すと明細編集画面は消えてメイン画面の表示が更新されます。「繰越残高」の項目に初期残高の値が反映されます。</p>
+<h3 id="費目と帳簿の確認">費目と帳簿の確認</h3>
+<p>インストール時の設定をそのまま使っても構いませんが、まずは費目を一通り確認することをお勧めします。</p>
+<p>費目を細分化しすぎると入力が面倒になりますし、どの費目に分類するか迷うことにもなります。使わない費目は消すか帳簿の関連付けから外し、分ける必要がない費目は1つにまとめてしまいます。逆に細かく分類したいものは新たに費目を追加します。</p>
+<p>費目「初期残高」は最初に設定したらそれ以外に使わないので、使う帳簿すべてに初期残高を登録し終えたら、関連付けから外してしまいましょう。</p>
+<p>初期状態の帳簿は「財布」「銀行口座」「カード」の3つです。銀行口座やカードの管理を行わない場合は、帳簿の設定から削除してしまっても構いません（「財布」だけ残す）。</p>
+<p>設定の方法は<a href="#費目の設定">費目の設定</a>と<a
+href="#帳簿の設定">帳簿の設定</a>を参照してください。</p>
+<h2 id="使用法">使用法</h2>
+<h3 id="明細の追加">明細の追加</h3>
+<p>「追加」ボタンをクリックして明細編集画面を表示します。各項目を入力して「登録」ボタンをクリックすると、明細が登録されます。</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">帳簿</td>
+<td
+style="text-align: left;">メイン画面で選択していた帳簿です。変更はできません。</td>
+</tr>
+<tr>
+<td style="text-align: left;">日付</td>
+<td style="text-align: left;">初期値は本日です。</td>
+</tr>
+<tr>
+<td style="text-align: left;">収支</td>
+<td style="text-align: left;">「収入」か「支出」を選択します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">分類</td>
+<td
+style="text-align: left;">選択した分類に属する費目だけが費目の選択肢に表示されます。「(すべて)」の場合は全部の費目が表示されます。</td>
+</tr>
+<tr>
+<td style="text-align: left;">費目</td>
+<td
+style="text-align: left;">その帳簿に関連付けられた費目から選択します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">金額</td>
+<td style="text-align: left;">金額を入力します。右側の選択肢については<a
+href="#特別会計">特別会計</a>を参照してください。</td>
+</tr>
+<tr>
+<td style="text-align: left;">備考</td>
+<td
+style="text-align: left;">自由に入力できます。その費目で以前に入力した備考を選択することもできます。</td>
+</tr>
+</tbody>
+</table>
+<p>続けて明細を登録する場合は、「登録」の代わりに「続けて入力」ボタンをクリックします。明細を登録した後、日付や費目はそのままで次の明細を入力できます。</p>
+<h3 id="明細の編集と削除">明細の編集と削除</h3>
+<p>明細を選択して「編集」ボタンをクリックすると、その明細の編集画面を表示します。明細をダブルクリックしても同じです。</p>
+<p>明細を削除したい場合は、明細を選択して「削除」ボタンをクリックします。削除した明細は元に戻せません。</p>
+<p>「繰越残高」は前月までの明細から計算したものなので、編集も削除もできません。</p>
+<h3 id="特別会計">特別会計</h3>
+<p>金額の右側の選択肢では、毎月の普段の収支とは分けて考えたい明細に印を付けることができます。印は明細の「特」の欄に表示されます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">選択肢</th>
+<th style="text-align: left;">表示</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">通常</td>
+<td style="text-align: left;">なし</td>
+<td style="text-align: left;">普段の収支</td>
+</tr>
+<tr>
+<td style="text-align: left;">月次特別</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">その月だけの特別な収支</td>
+</tr>
+<tr>
+<td style="text-align: left;">年次特別</td>
+<td style="text-align: left;">Y</td>
+<td style="text-align: left;">その年だけの特別な収支や、初期残高</td>
+</tr>
+</tbody>
+</table>
+<p>メイン画面の右側の合計には、特別会計の明細も含まれます。<a
+href="#年間集計表">年間集計表</a>では、特別会計の明細を除いて集計することができます。</p>
+<h3 id="明細を表示する月の移動">明細を表示する月の移動</h3>
+<p>初期表示では当月の明細が表示されています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ボタン</th>
+<th style="text-align: left;">動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">「&lt;&lt;」「&gt;&gt;」</td>
+<td style="text-align: left;">前年、翌年の同じ月に移動します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">「&lt;」「&gt;」</td>
+<td style="text-align: left;">前月、翌月に移動します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">「今月」</td>
+<td style="text-align: left;">当月に移動します。</td>
+</tr>
+</tbody>
+</table>
+<p>左端の「○○年○月」は現在表示している月を表しています。クリックすると年月を設定する画面が開き、設定した年月に移動します。</p>
+<p><img src="img/image03.png" title="年月の設定画面" /></p>
+<h3 id="表示する帳簿の変更">表示する帳簿の変更</h3>
+<p>帳簿名のタブをクリックすると表示対象の帳簿が切り替わります。</p>
+<h3 id="年間集計表">年間集計表</h3>
+<p>「年間集計」ボタンをクリックすると、メイン画面の右側の合計を12か月分並べた表を表示します。</p>
+<p><img src="img/image07.png" title="年間集計表" /></p>
+<p>最初は、メイン画面で表示していた月を含む1年分を表示します。1年の始まりの月は、<a
+href="#全体の設定">全体の設定</a>の年度開始月で変更できます。例えば年度開始月が4月の場合、2027年1月を表示しているときは、2026年4月～2027年3月を「2026年」として表示します。</p>
+<p>「&lt;」「&gt;」で前の年、次の年に、「今年」で今日を含む年に移動します。帳簿名のタブをクリックすると、帳簿が切り替わります。</p>
+<p>「残高」は各月の終わりの残高です。平均は前月までの平均で、まだ途中の今月と、その先の月は含みません。例えば年度開始月が4月で今月が2026年12月の場合、「2026年」の平均は4月～11月の8か月の平均です。過去の年は12か月の平均になります。合計には、今月以降の明細も含まれます。</p>
+<p>画面の下の「月次特別」「年次特別」のチェックを外すと、その<a
+href="#特別会計">特別会計</a>の明細を集計から除きます。定期券やパソコン、自動車のように、たまにしかない大きな収支を除いて、普段の月ごとの変化を見たいときに使用します。</p>
+<p>逆に「特別会計だけを表示」にチェックを入れると、「月次特別」「年次特別」のうちチェックを入れたものだけを集計します。</p>
+<p>残高は、これらのチェックを変えても変わりません。</p>
+<p>「閉じる」の左のアイコンをクリックすると、表示している表の内容をクリップボードにコピーします。Excelなどの表計算ソフトに貼り付けて、グラフの作成などに使用できます。</p>
+<h3 id="ヘルプの表示">ヘルプの表示</h3>
+<p>「ヘルプ」ボタンをクリックすると、このマニュアルをブラウザーで表示します。</p>
+<h3 id="キーボードでの操作">キーボードでの操作</h3>
+<p>メイン画面では次のキーが使用できます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">キー</th>
+<th style="text-align: left;">動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alt+A</td>
+<td style="text-align: left;">明細の追加</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alt+E、Enter</td>
+<td style="text-align: left;">選択している明細の編集</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alt+D、Delete</td>
+<td style="text-align: left;">選択している明細の削除</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alt+S</td>
+<td style="text-align: left;">年間集計表の表示</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alt+O</td>
+<td style="text-align: left;">設定の選択(↑↓で選んでEnter)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alt+I</td>
+<td style="text-align: left;">バージョン情報の表示</td>
+</tr>
+<tr>
+<td style="text-align: left;">F1、Alt+H</td>
+<td style="text-align: left;">ヘルプの表示</td>
+</tr>
+</tbody>
+</table>
+<p>ツールバーのボタンにマウスを乗せると、そのボタンのキーが表示されます。</p>
+<p>明細編集画面などの入力画面では、Enterで登録、Escでキャンセルになります。</p>
+<h2 id="複数の帳簿での管理">複数の帳簿での管理</h2>
+<p>現金だけでなく、銀行口座やカードも帳簿を分けて管理することができます。最初に、それぞれの帳簿に<a
+href="#初期残高の設定">初期残高</a>を登録しておきます。</p>
+<h3 id="帳簿間の移動">帳簿間の移動</h3>
+<p>銀行口座から現金を引き出したときのように、帳簿の間でお金を移動した場合は、両方の帳簿に明細を登録します。</p>
+<p>例えば銀行口座から20,000円を引き出して財布に入れた場合は、次のようにします。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">費目</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">銀行口座</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(出金)</td>
+<td style="text-align: right;">20,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">財布</td>
+<td style="text-align: left;">収入</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(入金)</td>
+<td style="text-align: right;">20,000</td>
+</tr>
+</tbody>
+</table>
+<p>手数料がかかった場合は、銀行口座の帳簿に費目「手数料」の支出として別に登録します。</p>
+<h3 id="カードでの支払い">カードでの支払い</h3>
+<p>カードで買い物をしたときは、「カード」の帳簿に普通に支出として登録します。残高のマイナスは、まだ引き落とされていない金額を表します。</p>
+<p>カードの代金が銀行口座から引き落とされたら、銀行口座からカードへの移動として登録します。買い物をしたときに支出として登録済みなので、引き落としのときに「食料品」などの費目で登録すると二重になってしまいます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">費目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">銀行口座</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(出金)</td>
+</tr>
+<tr>
+<td style="text-align: left;">カード</td>
+<td style="text-align: left;">収入</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(入金)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="外貨の帳簿">外貨の帳簿</h3>
+<p>外貨預金などは、通貨ごとに帳簿を分けて管理します。<a
+href="#帳簿の設定">帳簿の設定</a>で帳簿を追加し、小数桁数を通貨に合わせて選びます。例えば米ドルやユーロは2です。金額に通貨の単位は表示されないので、帳簿名を「外貨預金(US$)」のようにしておくとわかりやすくなります。</p>
+<p>小数桁数が2の帳簿では、金額を「12.34」のように入力します。残高や集計も、その通貨のまま表示します。円に換算する機能はありません。</p>
+<p>円を外貨に替えた場合は、それぞれの帳簿に実際に動いた金額を登録します。例えば15,000円を100ドルに替えた場合は、次のようにします。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">費目</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">銀行口座</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(出金)</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr>
+<td style="text-align: left;">外貨預金(US$)</td>
+<td style="text-align: left;">収入</td>
+<td style="text-align: left;">特殊</td>
+<td style="text-align: left;">移動(入金)</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+</tbody>
+</table>
+<p>小数桁数は後から変更できますが、登録済みの金額は小数点の位置だけが変わります。例えば0から2に変更すると、「1,900」は「19.00」になります。</p>
+<h2 id="使い方の例">使い方の例</h2>
+<p>家計簿のつけ方に決まりはありません。細かく正確に記録しようとして途中でやめてしまうより、多少大ざっぱでも続けるほうが役に立ちます。ここでは、手間を減らして続けるための例を紹介します。自分に合いそうなものだけ取り入れてください。</p>
+<p>例の中の「(カード支払い)」は、最初は登録されていない費目です。使用する場合は、<a
+href="#費目の設定">費目の設定</a>で追加し、<a
+href="#帳簿の設定">帳簿の設定</a>で「財布」に関連付けてください。名前や分類は自由に決めて構わないので、例では分類を省略しています。</p>
+<h3
+id="財布だけでカードの支払いも記録する">「財布」だけでカードの支払いも記録する</h3>
+<p>カードの帳簿を分けるほどではないけれど、カードで何にいくら使ったかは残しておきたい、という場合の方法です。</p>
+<p>収入の費目として「(カード支払い)」を追加しておきます。例えばタクシー代1,900円をカードで支払ったときは、支出と同じ金額を「(カード支払い)」の収入としても登録します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">費目</th>
+<th style="text-align: left;">備考</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">財布</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">交通費</td>
+<td style="text-align: left;">タクシー</td>
+<td style="text-align: right;">1,900</td>
+</tr>
+<tr>
+<td style="text-align: left;">財布</td>
+<td style="text-align: left;">収入</td>
+<td style="text-align: left;">(カード支払い)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">1,900</td>
+</tr>
+</tbody>
+</table>
+<p>「(カード支払い)」のほうの備考は、書かなくても良いでしょう。</p>
+<p>支出として集計され、財布の残高は変わらないので、実際に財布に入っている金額と合ったままになります。後でカードの代金が銀行口座から引き落とされたときは、何も登録しません。</p>
+<p>「収入」の合計には「(カード支払い)」の分も含まれます。カードの引き落とし予定額まで管理したい場合は、<a
+href="#カードでの支払い">「カード」の帳簿を使う方法</a>が向いています。</p>
+<h3
+id="電子マネーはチャージしたときに記録する">電子マネーはチャージしたときに記録する</h3>
+<p>SuicaなどのICカードは、チャージした時点で使ったものとして登録します。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">費目</th>
+<th style="text-align: left;">備考</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">財布</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">交通費</td>
+<td style="text-align: left;">Suicaチャージ</td>
+<td style="text-align: right;">5,000</td>
+</tr>
+</tbody>
+</table>
+<p>その後の支払いは記録しません。「Suica」という帳簿を作って1回ずつ記録することもできますが、電車に乗るたびに登録するのは大変です。</p>
+<p>Suicaで食品を買うこともありますが、そこは気にしないことにします。同じように、主にスーパーで使うWAONのチャージを食費の費目で登録すると、WAONで買った日用品も食費に入ります。主な使い道の費目にしておけば、おおよその傾向はわかります。</p>
+<h3
+id="思い出せないときは使途不明にする">思い出せないときは「使途不明」にする</h3>
+<p>記録をさぼっていて、何に使ったかどうしても思い出せないときは、あきらめて「使途不明」として登録します。</p>
+<p>金額は、Suito
+の残高と、実際に財布に入っている金額との差額にします。例えば残高が12,000円で、財布に10,500円しかない場合は、次のようにします。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">帳簿</th>
+<th style="text-align: left;">収支</th>
+<th style="text-align: left;">費目</th>
+<th style="text-align: left;">備考</th>
+<th style="text-align: right;">金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">財布</td>
+<td style="text-align: left;">支出</td>
+<td style="text-align: left;">使途不明</td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">1,500</td>
+</tr>
+</tbody>
+</table>
+<p>これで残高が実際の金額と合うので、またそこから続けられます。</p>
+<h2 id="各種の設定">各種の設定</h2>
+<p>メイン画面の「設定」ボタンをクリックすると、「費目の設定」「帳簿の設定」「全体の設定」が表示されるので、変更したいものを選択します。</p>
+<p>費目の設定と帳簿の設定では、操作した内容がその都度保存されます。取り消しはできないので、特に削除は慎重に行ってください。</p>
+<h3 id="費目の設定">費目の設定</h3>
+<p><img src="img/image04.png" title="費目の設定画面" /></p>
+<p>全帳簿を通じて費目を設定します。
+収入/支出の下に分類と費目が表示されています。</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">ボタン</th>
+<th style="text-align: left;">動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">分類追加</td>
+<td
+style="text-align: left;">選択している分類の次に分類を追加します。収入/支出を選択している場合は最後に追加します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">費目追加</td>
+<td
+style="text-align: left;">選択している費目の次に費目を追加します。分類を選択している場合は、その分類の最後に追加します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">変更</td>
+<td style="text-align: left;">分類や費目の名称を変更します。</td>
+</tr>
+<tr>
+<td style="text-align: left;">削除</td>
+<td
+style="text-align: left;">分類や費目を削除します。分類を削除すると、その分類の費目も全部削除されます。</td>
+</tr>
+<tr>
+<td style="text-align: left;">↑ ↓</td>
+<td
+style="text-align: left;">表示する順序を変更します。費目は隣の分類に移動することもできます。</td>
+</tr>
+</tbody>
+</table>
+<p>既に明細が登録されている費目と、そのような費目を含む分類は削除できません。使わなくなった費目は、帳簿の設定で関連付けを外してください。</p>
+<p><strong>追加した費目は、まだどの帳簿にも関連付けられていません。</strong>
+続けて帳簿の設定で、使用する帳簿に関連付けてください。</p>
+<h3 id="帳簿の設定">帳簿の設定</h3>
+<p><img src="img/image05.png" title="帳簿の設定画面" /></p>
+<p>帳簿の追加・削除や、その帳簿で表示する費目を設定します。</p>
+<p>左側で帳簿を選択すると、その帳簿に関連付けられた費目が右側にチェックされて表示されます。チェックを付け外しして、その帳簿で使用する費目を設定します。帳簿を追加した直後は、どの費目にもチェックが付いていません。</p>
+<p>「追加」「変更」をクリックすると、帳簿名と小数桁数を入力する画面を表示します。</p>
+<p><img src="img/image08.png" title="帳簿の追加画面" /></p>
+<p>小数桁数は、その帳簿の金額の小数点以下の桁数を0～4から選びます。日本円の場合は0のままにしてください。<a
+href="#外貨の帳簿">外貨の帳簿</a>を作る場合に使用します。</p>
+<p>「↑」「↓」で帳簿の順序を変更すると、メイン画面のタブの順序も変わります。</p>
+<p>帳簿を削除するとその帳簿の明細も全部削除します。削除は慎重に行ってください。なお、最後の1つになった帳簿は削除できません。</p>
+<p>費目の関連付けは明細を追加する際の選択肢に反映されます。既に登録された明細の表示には影響しないので、関連付けを外しても明細には表示されたままとなります。ただし、関連付けが外された費目の明細を編集することはできません（削除はできます）。また、右側の合計にはその費目が表示されないので、合計が合わないように見えることがあります。</p>
+<h3 id="全体の設定">全体の設定</h3>
+<p><img src="img/image06.png" title="全体の設定画面" /></p>
+<p>全部の帳簿に共通の設定です。</p>
+<p>月初日は、1か月の区切りとなる日を1～28で指定します。給料日などに合わせて変更することができます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">月初日</th>
+<th style="text-align: left;">3月として表示される期間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">3月1日～3月31日</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">3月10日～4月9日</td>
+</tr>
+<tr>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">2月25日～3月24日</td>
+</tr>
+</tbody>
+</table>
+<p>月初日が1～14日の場合はその月から、15～28日の場合は前の月から始まります。「今月」もこの区切りで決まるので、例えば月初日が25日の場合、12月29日の「今月」は翌年の1月になります。</p>
+<p>年度開始月は、1年の区切りとなる月を1～12で指定します。<a
+href="#年間集計表">年間集計表</a>に反映されます。</p>
+<p>表示サイズは、メイン画面の文字とダイアログの大きさを大、中、小から選びます。最初は「小」で、Windowsの標準的な文字の大きさです。登録するとすぐに切り替わります。金額などが「…」と省略されるときは、一覧の見出しの境目をドラッグして列の幅を広げてください。</p>
+<h2
+id="データの保存場所とバックアップ">データの保存場所とバックアップ</h2>
+<p>登録したデータは次のフォルダーに保存されています。エクスプローラーのアドレス欄に入力すると開くことができます。</p>
+<pre><code>%APPDATA%\Cladophlebis\Suito</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ファイル</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">suito.db</td>
+<td style="text-align: left;">帳簿、費目、明細などのデータ</td>
+</tr>
+<tr>
+<td style="text-align: left;">config.json</td>
+<td
+style="text-align: left;">全体の設定、ウィンドウの位置や大きさなど</td>
+</tr>
+</tbody>
+</table>
+<p>バックアップするときは、Suito
+を終了してから、この2つのファイルを別の場所にコピーしてください。元に戻すときは、終了した状態でコピーしたファイルを上書きします。</p>
+<h2 id="免責事項">免責事項</h2>
+<p>Suito
+は現状のまま提供するもので、正しく動作することや、特定の目的に合うことを保証するものではありません。</p>
+<p>不具合による集計の誤りやデータの消失を含め、Suito
+を使用したこと、または使用できなかったことによって生じた損害について、作者は責任を負いません。ご自身の責任で使用してください。</p>
+<p>支払いや申告などに関わる大切な金額は、通帳やカードの利用明細などでも確認してください。また、データは定期的に<a
+href="#データの保存場所とバックアップ">バックアップ</a>することをお勧めします。</p>
+<h2 id="余談開発の経緯">余談：開発の経緯</h2>
+<p>本ソフトは、家計簿ソフト『記帳風月』に着想を得て作成したものです。
+操作感は似たものとなっていますが、互換性はなく、作者の使わない機能も実装していません。</p>
+<h2 id="履歴">履歴</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">日付</th>
+<th style="text-align: left;">バージョン</th>
+<th style="text-align: left;">変更点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2026.12.31</td>
+<td style="text-align: left;">1.0.0</td>
+<td style="text-align: left;">初期バージョン。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>Copyright(C) 2026 Project Cladophlebis</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li
+id="fn1"><p>今回は財布の初期残高なので所持金がマイナスということはないはずですが、カードやローンの管理で初期が負債の場合は収支を「支出」、分類を「特殊」、費目を「初期負債」とします。<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>

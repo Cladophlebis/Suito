@@ -1,0 +1,27 @@
+﻿<Window x:Class="Suito.Views.TextEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:prism="http://prismlibrary.com/"
+        xmlns:local="clr-namespace:Suito"
+        xmlns:vm="clr-namespace:Suito.ViewModels"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        Title="{Binding Title.Value}"
+        MinWidth="300" MinHeight="100"
+        >
+    <Window.DataContext>
+        <vm:TextEditDialogViewModel />
+    </Window.DataContext>
+    <StackPanel LayoutTransform="{DynamicResource DialogScale}" FocusManager.FocusedElement="{Binding ElementName=TextTextBox}">
+        <TextBlock x:Name="MessageTextBlock" Margin="10" TextWrapping="Wrap" Text="{Binding Message.Value}"/>
+        <TextBox x:Name="TextTextBox" Margin="10,5" TextWrapping="Wrap" Text="{Binding Text.Value, UpdateSourceTrigger=PropertyChanged}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <!-- Enterではフォーカスが離れないので、TextBox側は入力の都度ViewModelの値を更新している。 -->
+            <Button Content="OK" Margin="5" Width="75" IsDefault="True" Command="{Binding EnterCommand}"/>
+            <!-- キャンセルの方は入力チェックしないのでEscも有効にしておく。 -->
+            <Button Content="キャンセル" Margin="5" Width="75" IsCancel="True" Command="{Binding CancelCommand}"/>
+            <StackPanel Width="10"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>

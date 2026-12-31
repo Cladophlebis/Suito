@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Installer/Installer.vdproj" Type="Installer" Id="e10beafa-41fb-428f-9992-8c36f74299bb">
+    <Platform Project="?" />
+    <Build Solution="Release|*" />
+  </Project>
+  <Project Path="Suito/Suito.csproj" Id="409010ae-296a-45de-b946-6392814baf61" />
+</Solution>

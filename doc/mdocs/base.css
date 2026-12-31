@@ -1,0 +1,106 @@
+/* -------------------------------------------------------------
+   リンク
+*/
+
+a:link,
+a:visited,
+a:hover,
+a:active { text-decoration: underline; }
+
+a:link { color: #00f; }
+
+a:visited { color: #90f; }
+
+a:hover { color: #f00; }
+
+a:active { color: #f00; }
+
+/* -- 見出し -- */
+h1 {
+  font-size: 200%;
+  font-weight: bold;
+  margin-bottom: 1em;
+  color: #360;
+  border-bottom: 1px solid #360;
+}
+
+h2 {
+  font-size: 120%;
+  font-weight: normal;
+  margin-bottom: 1em;
+  padding: 5px 0 5px 15px;
+  background: url(img/bg-h2.png) no-repeat 0 0;
+  border-bottom: 1px dotted #336600;
+}
+
+h3 {
+  font-size: 120%;
+  font-weight: normal;
+  margin-bottom: 1em;
+  padding: 2px 0 2px 15px;
+  background: url(img/bg-h3.png) no-repeat 0 0;
+  border-bottom: 1px dotted #336600;
+}
+
+h4,h5,h6 {
+  font-size: 100%;
+  font-weight: bold;
+  margin: 0.5em 0 0.5em 0;
+  padding: 0 0 0 15px;
+  border-left: 1px solid #336600;
+}
+
+
+/* -------------------------------------------------------------
+   その他 */
+
+pre {
+  color: #000;
+  background-color: #f0f0ff;
+  border-style: solid;
+  border-width: 1px 1px 1px 6px;
+  border-color: #cccccc;
+  padding: 8px;
+  margin-left: 2em;
+}
+
+/* 引用 */
+blockquote {
+  color: #000;
+  background-color: #eeeeee;
+  border-style: solid;
+  border-color: #cccccc;
+  border-width: 1px 1px 1px 1px;
+  padding: 4px;
+  margin-left: 2em;
+  margin-right: 2em;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow: auto;
+  border-spacing: 0px;
+  border-collapse: collapse;
+}
+
+table th {
+  font-weight: 600;
+}
+
+table th,
+table td {
+  padding: 6px 13px;
+  border: 1px solid #dfe2e5;
+  margin: 0px;
+}
+
+table tr {
+  background-color: #fff;
+  border-top: 1px solid #c6cbd1;
+}
+
+table tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+

@@ -1,0 +1,151 @@
+﻿<Window
+        x:Class="Suito.Views.TopicEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:b="clr-namespace:Suito.Behaviors"
+        xmlns:v="clr-namespace:Suito.Views"
+        xmlns:vm="clr-namespace:Suito.ViewModels"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        Title="明細の編集"
+        >
+    <Window.DataContext>
+        <vm:TopicEditDialogViewModel />
+    </Window.DataContext>
+    <StackPanel LayoutTransform="{DynamicResource DialogScale}" Margin="10">
+        <StackPanel>
+            <Label Content="{Binding Message.Value}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label x:Name="BookLabel" Content="帳簿(_B)" Target="{Binding ElementName=BookComboBox}" Width="80"/>
+            <ComboBox x:Name="BookComboBox" MinWidth="150"
+                      ItemsSource="{Binding BookListView}" SelectedItem="{Binding SelectedBook.Value}" IsEnabled="{Binding IsBookEnabled.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                <behaviors:Interaction.Triggers>
+                    <behaviors:EventTrigger EventName="SelectionChanged">
+                        <behaviors:InvokeCommandAction Command="{Binding SelectedBookChangedCommand}"/>
+                    </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="日付(_D)" Target="{Binding ElementName=TopicDatePicker}" Width="80"/>
+            <DatePicker x:Name="TopicDatePicker" SelectedDate="{Binding Path=TopicDate.Value}"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="収支(_E)" Target="{Binding ElementName=InExComboBox}" Width="80"/>
+            <ComboBox x:Name="InExComboBox" MinWidth="100"
+                      ItemsSource="{Binding InExList}" SelectedItem="{Binding SelectedInEx.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                <behaviors:Interaction.Triggers>
+                    <behaviors:EventTrigger EventName="SelectionChanged">
+                        <behaviors:InvokeCommandAction Command="{Binding SelectedInExChangedCommand}"/>
+                    </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="分類(_C)" Target="{Binding ElementName=CategoryComboBox}" Width="80"/>
+            <ComboBox x:Name="CategoryComboBox" MinWidth="150"
+                      ItemsSource="{Binding CategoryListView}" SelectedItem="{Binding SelectedCategory.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                <behaviors:Interaction.Triggers>
+                    <behaviors:EventTrigger EventName="SelectionChanged">
+                        <behaviors:InvokeCommandAction Command="{Binding SelectedCategoryChangedCommand}"/>
+                    </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="費目(_I)" Target="{Binding ElementName=ItemComboBox}" Width="80"/>
+            <ComboBox x:Name="ItemComboBox" MinWidth="150"
+                      ItemsSource="{Binding ItemListView}" SelectedItem="{Binding SelectedItem.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                <behaviors:Interaction.Triggers>
+                    <behaviors:EventTrigger EventName="SelectionChanged">
+                        <behaviors:InvokeCommandAction Command="{Binding SelectedItemChangedCommand}"/>
+                    </behaviors:EventTrigger>
+                </behaviors:Interaction.Triggers>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="金額(_P)" Target="{Binding ElementName=PriceTextBox}" Width="80"/>
+            <TextBox x:Name="PriceTextBox" TextWrapping="Wrap" MinWidth="70" TextAlignment="Right" Text="{Binding Price.Value, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,5">
+                <behaviors:Interaction.Behaviors>
+                    <b:TextBoxNumericBehavior DecPlace="{Binding DecPlace.Value}"/>
+                </behaviors:Interaction.Behaviors>
+            </TextBox>
+            <StackPanel Width="20"/>
+            <ComboBox x:Name="SpecialComboBox" MinWidth="80"
+                      ItemsSource="{Binding SpecialListView}" SelectedItem="{Binding SelectedSpecial.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name.Value}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="備考(_R)" Target="{Binding ElementName=RemarksComboBox}" Width="80"/>
+            <ComboBox x:Name="RemarksComboBox" MinWidth="200" IsEditable="True"
+                      ItemsSource="{Binding NoteListView}" Text="{Binding SelectedNote.Value}" Margin="0,5,0,5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Height="10"/>
+        <StackPanel Grid.IsSharedSizeScope="True" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="DialogButtons" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="EnterContinueButton" Content="続けて入力" Margin="5" MinWidth="100" Command="{Binding EnterContinueCommand}"/>
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="DialogButtons" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="EnterButton" Content="登録" Margin="5" MinWidth="100" Command="{Binding EnterCommand}" IsDefault="True"/>
+            </Grid>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="DialogButtons" />
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="CancelButton" Content="キャンセル" Margin="5" MinWidth="100" Command="{Binding CancelCommand}" IsCancel="True"/>
+            </Grid>
+        </StackPanel>
+    </StackPanel>
+</Window>
